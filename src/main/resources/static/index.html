@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendX | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">A</div><div><strong>Attend<span>X</span></strong><small>STUDENT PORTAL</small></div></div>
+    <div class="nav-label">MENU</div>
+    <a class="nav-item" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+    <div class="nav-label group-label">ACADEMICS</div>
+    <a class="nav-item active" href="#students" data-page="students"><span>♙</span> Students <b class="nav-count" id="sideCount">0</b></a>
+    <a class="nav-item muted-link" href="#classes" data-page="classes"><span>▤</span> Classes <em>Coming soon</em></a>
+    <a class="nav-item muted-link" href="#teachers" data-page="teachers"><span>♧</span> Teachers <em>Coming soon</em></a>
+    <a class="nav-item muted-link" href="#subjects" data-page="subjects"><span>▧</span> Subjects <em>Coming soon</em></a>
+    <a class="nav-item muted-link" href="#exams" data-page="exams"><span>✎</span> Exams <em>Coming soon</em></a>
+    <a class="nav-item muted-link" href="#notices" data-page="notices"><span>♧</span> Notices <em>Coming soon</em></a>
+    <div class="sidebar-bottom"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Super Admin</small></div><span class="dots">•••</span></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button><div class="breadcrumb">Pages <span>/</span> <strong>Students</strong></div><div class="top-actions"><span class="online-dot"></span><span class="admin-label">Admin Panel</span><div class="top-avatar">AD</div></div></header>
+    <section class="content">
+      <div class="page-heading"><div><p class="eyebrow">ACADEMIC MANAGEMENT</p><h1>Students <span class="heading-dot">.</span></h1><p class="subheading">Manage student records, details and enrolments.</p></div><button class="primary-btn" id="addBtn"><span>＋</span> Add Student</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">♙</div><div><p>Total Students</p><h2 id="totalStudents">0</h2><small>Registered students</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">▤</div><div><p>Classes</p><h2 id="totalClasses">0</h2><small>Unique class groups</small></div></article>
+        <article class="stat-card"><div class="stat-icon green">♀</div><div><p>Female Students</p><h2 id="femaleStudents">0</h2><small>Based on records</small></div></article>
+        <article class="stat-card"><div class="stat-icon orange">♂</div><div><p>Male Students</p><h2 id="maleStudents">0</h2><small>Based on records</small></div></article>
+      </div>
+      <section class="table-card">
+        <div class="table-heading"><div><h2>All Students</h2><p>View and manage all registered students.</p></div><div class="table-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name, roll no. or class..."></label><button class="outline-btn" id="refreshBtn" title="Refresh">↻</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>GENDER</th><th>PHONE</th><th>DATE OF BIRTH</th><th>CLASS</th><th class="action-col">ACTIONS</th></tr></thead><tbody id="studentRows"><tr><td colspan="7" class="loading-cell">Loading student records...</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="recordCount">Showing 0 students</span><span class="footer-note">Student Management System</span></div>
+      </section>
+      <p class="copyright">© 2026 AttendX Student Management System <span>•</span> Built with Spring Boot & MySQL</p>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header"><div><p class="eyebrow">STUDENT RECORD</p><h2 id="modalTitle">Add Student</h2><p>Enter the student's details below.</p></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+    <form id="studentForm">
+      <input type="hidden" id="studentId">
+      <div class="form-grid">
+        <label class="field full">Full Name <span>*</span><input id="name" required maxlength="100" placeholder="Enter full name"></label>
+        <label class="field">Roll Number <span>*</span><input id="rollNo" required maxlength="30" placeholder="e.g. STU-001"></label>
+        <label class="field">Class <span>*</span><input id="className" required maxlength="50" placeholder="e.g. B.Tech - CSE"></label>
+        <label class="field">Gender <span>*</span><select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <label class="field">Phone Number <span>*</span><input id="phone" type="tel" required maxlength="20" placeholder="Enter phone number"></label>
+        <label class="field">Date of Birth <span>*</span><input id="dateOfBirth" type="date" required></label>
+        <label class="field">Email Address<input id="email" type="email" maxlength="120" placeholder="student@example.com"></label>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="cancel-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn" id="saveBtn">Save Student</button></div>
+    </form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
